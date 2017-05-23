@@ -8,14 +8,15 @@
 
 **Procedure**
 
-1) Download or clone the toolkit (use the develop branch to get the latest version) and compile the toolkit
+1) Download or clone the toolkit (use the develop branch to get the latest version), compile the toolkit and set the DPS_TOOLKIT_HOME variable to the toolkit directory
 ```
   git clone https://github.com/IBMStreams/streamsx.dps.git
   cd streamsx.dpx
+  export DPS_TOOLKIT_HOME=`pwd`/com.ibm.streamsx.dps
   make all
 ```
 
-2) Copy the DPSUsageFromCpp sample to a temporary directory
+2) Copy the DPSUsageFromCpp sample to a temporary directory and set the DPS_TOOLKIT_HOME variable to the toolkit
 ``` 
    cd samples
    cp -r DPSUsageFromCpp /tmp
