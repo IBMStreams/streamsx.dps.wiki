@@ -146,10 +146,18 @@ Machine3:3000
 ### redis-cluster
 For redis-cluster, you must install and configure Redis instances enabled with
 The clustering option in the redis.conf file. This HA feature is available only
-in Redis version 3 and above. In such cases, please specify the server name or 
-IP address and a port number for simply one of the master Redis nodes
-that is active in your Redis cluster.
+in Redis version 3 and above. In such cases, please specify the server names or 
+IP addresses and a port numbers for at least one master and its slave node.
+It is recommended to specify all masters and slaves, for maximum availability.
 (e-g:)
 ```
-Machine1:7001
+Machine1-master:7001
+Machine2-slave:7002
+Machine3-master:7003
+Machine4-slave:7004
+
 ```
+In your SPL application, you need to check the rerurn codes of the put and get functions
+and use the `reconnectWithRedisCluster(...)` API method to reconnect to redis after the 
+connection got lost.
+ 
